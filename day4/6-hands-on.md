@@ -1157,7 +1157,7 @@ kubectl get pods -n rayjob
 kubectl logs -n rayjob -l app.kubernetes.io/name=student-xx-ray-train --tail=100
 ```
 
-RayJob 이름은 `student-xx-ray-train-<git commit short hash>` 형식으로 생성된다.
+RayJob 이름은 `student-xx-ray-train-{git commit short hash}` 형식으로 생성
 
 Ray Dashboard
 
