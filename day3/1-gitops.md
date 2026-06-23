@@ -77,7 +77,7 @@ flowchart LR
 flowchart LR
   dev["개발자"] -->|코드 push| src["앱 소스 repo"]
   src -->|CI: 빌드/테스트/이미지 push| reg["컨테이너 레지스트리"]
-  src -->|이미지 태그 갱신(PR)| cfg["설정(config) repo<br/>(K8s 매니페스트)"]
+  src -->|"이미지 태그 갱신(PR)"| cfg["설정(config) repo<br/>(K8s 매니페스트)"]
   cfg -->|pull/sync| argo["ArgoCD"]
   reg -.이미지 pull.-> k8s["클러스터"]
   argo -->|배포| k8s
