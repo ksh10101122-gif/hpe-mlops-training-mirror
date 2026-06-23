@@ -54,7 +54,7 @@ EOF
 kubectl get secret -n mlflow | grep mlflow-db-postgresql
 ```
 
-PostgreSQL secret이 생성된 것을 확인한 후 설치한다.
+PostgreSQL secret이 생성된 것을 확인한 후 설치
 
 ```sh
 helm upgrade mlflow community-charts/mlflow \
@@ -128,7 +128,7 @@ https://mlflow.student-xx.mlops.baynex.kr
 
 # 2. Airflow 설치
 
-이번 간소화 CI/CD 흐름에서는 Airflow trigger를 사용하지 않지만, 플랫폼 구성 확인을 위해 Airflow는 설치만 진행한다.
+이번 간소화 CI/CD 흐름에서는 Airflow trigger를 사용하지 않지만, 플랫폼 구성 확인을 위해 Airflow는 설치만 진행
 
 ```sh
 helm repo add apache-airflow https://airflow.apache.org
@@ -159,7 +159,7 @@ spec:
 EOF
 ```
 
-PostgreSQL secret이 생성된 뒤 실행한다.
+PostgreSQL secret이 생성된 뒤 실행
 
 ```sh
 kubectl get secret -n airflow | grep airflow-db-postgresql
@@ -512,7 +512,7 @@ student-xx-chart-repo
 GitLab → student-xx-chart-repo → Settings → Access Tokens
 → Add new token
 
-![[Pasted image 20260623122639.png]]
+![GitLab chart repository access token](./images/6-01-gitlab-chart-repo-access-token.png)
 
 권한:
 - Role: Maintainer
@@ -590,7 +590,7 @@ kubectl get pvc -n rayjob
 
 # 8. Chart Repository 작성
 
-`student-xx-chart-repo`에서 작성한다.
+`student-xx-chart-repo`에서 작성
 
 ```sh
 mkdir -p rayjob/templates
@@ -999,7 +999,7 @@ if __name__ == "__main__":
 
 # 10. .gitlab-ci.yml
 
-아래 값은 본인 환경에 맞게 수정한다.
+아래 값은 본인 환경에 맞게 수정
 
 ```yaml
 stages:
@@ -1109,7 +1109,7 @@ sync-argocd:
 
 # 11. Pipeline 실행
 
-code repo를 push한다.
+code repo를 push
 
 ```sh
 git add .
@@ -1117,7 +1117,7 @@ git commit -m "add ray training pipeline"
 git push origin main
 ```
 
-GitLab에서 확인한다.
+GitLab에서 확인
 
 ```text
 student-xx-code-repo
@@ -1236,7 +1236,7 @@ kubectl delete pod -n rayjob nfs-check
 
 # 13. 변경 배포 테스트
 
-`src/train.py`에서 experiment 이름이나 metric 값을 조금 수정한 뒤 다시 push한다.
+`src/train.py`에서 experiment 이름이나 metric 값을 조금 수정한 뒤 다시 push
 
 ```sh
 git add src/train.py
@@ -1244,7 +1244,7 @@ git commit -m "update training code"
 git push origin main
 ```
 
-다시 확인한다.
+다시 확인
 
 ```text
 1. GitLab Pipeline 재실행

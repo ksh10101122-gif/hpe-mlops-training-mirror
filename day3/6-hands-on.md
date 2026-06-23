@@ -65,6 +65,11 @@ git config --global user.name "<git user name>"
 git config --global user.email "<본인 GitLab 이메일>"
 ```
 
+(Optional) 실습기간 동안 비밀번호 묻지 않는 설정 - 최초 1회는 입력 필요
+```sh
+git config --global credential.helper 'cache --timeout=604800'
+```
+
 ### GitLab 인증
 
 이번 실습은 `HTTPS + Personal Access Token` 방식을 사용
